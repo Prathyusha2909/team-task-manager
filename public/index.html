@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Team Task Manager</title>
+    <style>
+      :root {
+        --bg: #f3f6fb;
+        --card: #ffffff;
+        --text: #13213c;
+        --muted: #667795;
+        --brand: #2f6a21;
+        --brand-dark: #245218;
+        --danger: #b91c1c;
+        --border: #dbe2ee;
+      }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+        background:
+          radial-gradient(circle at 0% 0%, #dbe5ff 0%, transparent 38%),
+          radial-gradient(circle at 100% 100%, #dff7ef 0%, transparent 38%),
+          var(--bg);
+        color: var(--text);
+      }
+      .wrap { max-width: 1120px; margin: 28px auto; padding: 0 18px; }
+      .row { display: flex; gap: 16px; flex-wrap: wrap; }
+      .card {
+        background: var(--card);
+        border-radius: 14px;
+        border: 1px solid #e8edf5;
+        box-shadow: 0 8px 24px rgba(15, 34, 79, 0.08);
+        padding: 18px;
+        flex: 1;
+        min-width: 280px;
+      }
+      h1, h2, h3 { margin: 0 0 12px; }
+      h1 { font-size: 44px; letter-spacing: -0.02em; margin-bottom: 8px; }
+      input, select, button, textarea {
+        width: 100%;
+        box-sizing: border-box;
+        margin-bottom: 10px;
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        font-size: 16px;
+      }
+      input:focus, select:focus, textarea:focus {
+        outline: none;
+        border-color: #9ec5ff;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+      }
+      button { background: var(--brand); color: white; border: none; cursor: pointer; font-weight: 600; }
+      button:hover { background: var(--brand-dark); }
+      .inline { display: flex; gap: 10px; }
+      .inline > * { flex: 1; }
+      .muted { color: var(--muted); font-size: 14px; }
+      .danger { color: var(--danger); }
+      .pill { display: inline-block; padding: 4px 8px; border-radius: 999px; font-size: 12px; background: #e5e7eb; margin-right: 6px; }
+      .hidden { display: none; }
+      ul { padding-left: 18px; }
+      .task { border: 1px solid #e5e7eb; border-radius: 8px; padding: 10px; margin-bottom: 8px; }
+      .hero { margin-bottom: 20px; }
+      .hero p { max-width: 720px; }
+      .hero-auth { text-align: center; }
+      .hero-auth p { margin: 0 auto; }
+      .hero-app { text-align: left; }
+      .hero-app p { margin: 0; }
+      #authSection {
+        max-width: 520px;
+        margin: 0 auto;
+      }
+      #authSection .card {
+        width: 100%;
+        padding: 28px;
+      }
+      .auth-title {
+        font-size: 38px;
+        margin-bottom: 6px;
+      }
+      .auth-tabs {
+        display: flex;
+        background: #eef3fb;
+        border-radius: 999px;
+        padding: 4px;
+        margin: 18px 0 20px;
+      }
+      .auth-tab {
+        flex: 1;
+        text-align: center;
+        border-radius: 999px;
+        font-weight: 600;
+        padding: 10px;
+        font-size: 14px;
+        cursor: pointer;
+        color: var(--muted);
+      }
+      .auth-tab.active {
+        background: #ffffff;
+        color: var(--text);
+        box-shadow: 0 2px 8px rgba(15, 34, 79, 0.12);
+      }
+      .auth-block {
+        margin-bottom: 4px;
+      }
+      .auth-footer {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .auth-link {
+        color: #1f53da;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      .auth-link:hover {
+        text-decoration: underline;
+      }
+      .auth-actions {
+        margin-top: 4px;
+      }
+      .panel {
+        display: none;
+      }
+      .panel.active {
+        display: block;
+      }
+      @media (max-width: 768px) {
+        h1 { font-size: 36px; }
+        .auth-title { font-size: 32px; }
+        #authSection .card { padding: 20px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="pageWrap" class="wrap">
+      <div id="hero" class="hero hero-auth">
+        <h1>Team Task Manager</h1>
+        <p class="muted">Manage projects, assign tasks, and track progress with role-based access.</p>
+      </div>
+
+      <div id="authSection" class="row">
+        <div class="card">
+          <h2 class="auth-title">Welcome</h2>
+          <p class="muted">Secure workspace for teams to collaborate and ship on time.</p>
+
+          <div class="auth-tabs">
+            <div id="tabLogin" class="auth-tab active" onclick="setAuthView('login')">Login</div>
+            <div id="tabSignup" class="auth-tab" onclick="setAuthView('signup')">Signup</div>
+          </div>
+
+          <div id="panelLogin" class="panel active auth-block">
+            <input id="liEmail" placeholder="Email address" />
+            <input id="liPassword" type="password" placeholder="Password" />
+            <div class="auth-actions">
+              <button onclick="login()">Sign in</button>
+            </div>
+            <div class="auth-footer">
+              <span>Need an account?</span><span class="auth-link" onclick="setAuthView('signup')">Create one</span>
+            </div>
+          </div>
+
+          <div id="panelSignup" class="panel auth-block">
+            <input id="suName" placeholder="Full name" />
+            <input id="suEmail" placeholder="Email address" />
+            <input id="suPassword" type="password" placeholder="Password (min 6)" />
+            <select id="suRole">
+              <option value="member">Member</option>
+              <option value="admin">Admin</option>
+            </select>
+            <div class="auth-actions">
+              <button onclick="signup()">Create account</button>
+            </div>
+            <div class="auth-footer">
+              <span>Already have an account?</span><span class="auth-link" onclick="setAuthView('login')">Sign in</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="appSection" class="hidden">
+        <div class="card" style="margin-bottom:16px;">
+          <div class="inline">
+            <div>
+              <h2 id="who"></h2>
+              <p class="muted">Role-based workspace access is enabled.</p>
+            </div>
+            <div>
+              <button onclick="logout()">Logout</button>
+            </div>
+          </div>
+          <div id="summary"></div>
+        </div>
+
+        <div class="row">
+          <div class="card">
+            <h3>Create Project</h3>
+            <input id="pName" placeholder="Project name" />
+            <textarea id="pDesc" placeholder="Description"></textarea>
+            <button onclick="createProject()">Create project</button>
+          </div>
+          <div class="card">
+            <h3>Add Member To Project</h3>
+            <select id="mProject"></select>
+            <input id="mUserId" type="number" placeholder="User ID (admin can see from /api/users)" />
+            <button onclick="addMember()">Add member</button>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:16px;">
+          <div class="card">
+            <h3>Create Task</h3>
+            <select id="tProject"></select>
+            <input id="tTitle" placeholder="Task title" />
+            <textarea id="tDesc" placeholder="Task description"></textarea>
+            <div class="inline">
+              <input id="tAssignedTo" type="number" placeholder="Assign to user ID" />
+              <input id="tDueDate" type="date" />
+            </div>
+            <select id="tStatus">
+              <option value="todo">Todo</option>
+              <option value="in_progress">In Progress</option>
+              <option value="done">Done</option>
+            </select>
+            <button onclick="createTask()">Create task</button>
+          </div>
+          <div class="card">
+            <h3>Tasks</h3>
+            <select id="fProject" onchange="loadTasks()"></select>
+            <div id="taskList"></div>
+          </div>
+        </div>
+      </div>
+
+      <p id="msg" class="muted"></p>
+    </div>
+
+    <script src="/script.js"></script>
+  </body>
+  </html>
